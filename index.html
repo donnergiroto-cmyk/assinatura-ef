@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Assinatura do termo – Estetic Face</title>
+<style>
+:root{--c:#7a3b5e;--bg:#faf6f8}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:#222;line-height:1.5}
+header{background:var(--c);color:#fff;padding:16px;text-align:center}
+header b{font-size:1.15rem;letter-spacing:.5px}
+header div{font-size:.9rem;opacity:.9}
+main{max-width:640px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:16px;box-shadow:0 1px 4px #0001}
+.termo{max-height:320px;overflow:auto;border:1px solid #ddd;border-radius:8px;padding:12px;font-size:.92rem}
+.termo h3{font-size:1rem;margin:14px 0 6px;color:var(--c)}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input[type=text],input[type=tel]{width:100%;padding:12px;font-size:1rem;border:1px solid #bbb;border-radius:8px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-weight:600}
+.chk input{width:22px;height:22px;margin-top:2px}
+canvas{width:100%;height:180px;border:2px dashed #aaa;border-radius:8px;background:#fff;touch-action:none;display:block}
+button{font-size:1.05rem;padding:14px 18px;border:0;border-radius:10px;background:var(--c);color:#fff;font-weight:600;width:100%;margin-top:12px}
+button.sec{background:#eee;color:#333;width:auto;padding:8px 14px;font-size:.9rem;margin-top:6px}
+button:disabled{opacity:.5}
+.err{color:#b00020;font-weight:600;margin-top:10px}
+.center{text-align:center}
+#qr{display:inline-block;padding:10px;background:#fff}
+.cod{font-size:2rem;font-weight:800;letter-spacing:4px;color:var(--c)}
+.hide{display:none}
+small{color:#666}
+</style>
+</head>
+<body>
+<header><b>ESTETIC FACE</b><div id="sub">Termo de LGPD e uso de IA</div></header>
+<main>
+<div id="carregando" class="card center">Carregando…</div>
+<div id="invalido" class="card center hide"><b>Link inválido ou expirado.</b><p>Peça um novo link ao Eric.</p></div>
+
+<div id="passo1" class="hide">
+  <div class="card"><div class="termo" id="termo"></div></div>
+  <div class="card">
+    <label for="nome">Nome completo</label>
+    <input type="text" id="nome" autocomplete="name">
+    <label for="cpf">CPF</label>
+    <input type="tel" id="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00">
+    <small>Precisam ser iguais ao seu cadastro no RH.</small>
+    <label class="chk"><input type="checkbox" id="li"><span>Li e concordo com o termo</span></label>
+    <label>Assine com o dedo no quadro</label>
+    <canvas id="pad"></canvas>
+    <button class="sec" id="limpar" type="button">Limpar</button>
+    <div class="err" id="erro"></div>
+    <button id="continuar" type="button">Continuar</button>
+  </div>
+</div>
+
+<div id="passo2" class="card center hide">
+  <h3>Confirme pelo seu celular pessoal</h3>
+  <p>Aponte a câmera do seu <b>celular pessoal</b> para o QR code e envie a mensagem que vai aparecer no WhatsApp.</p>
+  <div id="qr"></div>
+  <p><a id="linkwa" href="#">Abrir direto no WhatsApp (se estiver no mesmo celular)</a></p>
+  <p><small>Não consegue ler o QR code? Do seu WhatsApp pessoal, envie para o Eric (<b id="numeric"></b>) a mensagem:</small></p>
+  <div class="cod" id="msgcod"></div>
+  <p><small>O código vale por 30 minutos. Esta tela avança sozinha quando a confirmação chegar.</small></p>
+</div>
+
+<div id="passo3" class="card center hide">
+  <h2>✅ Assinatura concluída!</h2>
+  <p>Pode voltar para o WhatsApp e continuar a conversa com o Eric.</p>
+</div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script>
+var SB="https://ablgnfxmntzhynlwjcdl.supabase.co";
+var KEY="sb_publishable_vIoIgkrbO2MTJrtxhhFT2g_0_GlEwO2";
+var TOKEN=new URLSearchParams(location.search).get("t")||"";
+function $(i){return document.getElementById(i)}
+function show(id){["carregando","invalido","passo1","passo2","passo3"].forEach(function(x){$(x).classList.toggle("hide",x!==id)})}
+function rpc(fn,args){return fetch(SB+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify(args)}).then(function(r){return r.json()})}
+
+// assinatura
+var cv=$("pad"),ctx,desenhou=false,down=false;
+function ajusta(){var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;ctx=cv.getContext("2d");ctx.scale(d,d);ctx.lineWidth=2.5;ctx.lineCap="round";ctx.strokeStyle="#111";desenhou=false}
+function pos(e){var r=cv.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
+cv.addEventListener("pointerdown",function(e){down=true;cv.setPointerCapture(e.pointerId);var p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);e.preventDefault()});
+cv.addEventListener("pointermove",function(e){if(!down)return;var p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke();desenhou=true;e.preventDefault()});
+["pointerup","pointercancel"].forEach(function(n){cv.addEventListener(n,function(){down=false})});
+$("limpar").onclick=function(){ctx.clearRect(0,0,cv.width,cv.height);desenhou=false};
+
+$("cpf").addEventListener("input",function(){var v=this.value.replace(/\D/g,"").slice(0,11);v=v.replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d{1,2})$/,"$1-$2");this.value=v});
+
+function erro(m){$("erro").textContent=m||""}
+var timer=null;
+function aguardar(){
+  if(timer)return;
+  timer=setInterval(function(){rpc("assinar_status",{p_token:TOKEN}).then(function(r){if(r&&r.status==="assinado"){clearInterval(timer);show("passo3")}})},3000);
+}
+function mostraCodigo(cod,num){
+  var msg="ASSINAR "+cod, url="https://wa.me/"+num+"?text="+encodeURIComponent(msg);
+  var q=qrcode(0,"M");q.addData(url);q.make();$("qr").innerHTML=q.createSvgTag(6,0);
+  $("linkwa").href=url;$("numeric").textContent="+55 14 99665-7544";$("msgcod").textContent=msg;
+  show("passo2");aguardar();window.scrollTo(0,0);
+}
+
+$("continuar").onclick=function(){
+  erro("");
+  if(!$("nome").value.trim())return erro("Digite seu nome completo.");
+  if($("cpf").value.replace(/\D/g,"").length!==11)return erro("Digite o CPF completo.");
+  if(!$("li").checked)return erro("Marque a caixa \"Li e concordo com o termo\".");
+  if(!desenhou)return erro("Faça sua assinatura no quadro.");
+  var b=$("continuar");b.disabled=true;b.textContent="Enviando…";
+  rpc("assinar_enviar",{p_token:TOKEN,p_nome:$("nome").value.trim(),p_cpf:$("cpf").value,p_png:cv.toDataURL("image/png")}).then(function(r){
+    b.disabled=false;b.textContent="Continuar";
+    if(r.ok)return mostraCodigo(r.codigo,r.numero_eric);
+    var m={cpf_nao_confere:"O CPF não confere com o cadastro. Confira e tente de novo.",nome_nao_confere:"O nome não confere com o cadastro. Digite o nome completo como no RH.",assinatura_vazia:"Faça sua assinatura no quadro.",ja_assinado:"Este termo já foi assinado.",link_invalido:"Link inválido."};
+    erro(m[r.erro]||"Algo deu errado. Tente de novo.");
+  }).catch(function(){b.disabled=false;b.textContent="Continuar";erro("Sem conexão. Tente de novo.")});
+};
+
+if(!TOKEN){show("invalido")}else{
+  rpc("assinar_abrir",{p_token:TOKEN}).then(function(r){
+    if(!r||r.erro){return show("invalido")}
+    $("termo").innerHTML=r.texto_html;
+    if(r.status==="assinado")return show("passo3");
+    if(r.status==="aguardando_codigo"&&r.codigo){show("passo2");mostraCodigo(r.codigo,r.numero_eric);return}
+    show("passo1");ajusta();
+  }).catch(function(){show("invalido")});
+}
+</script>
+</body>
+</html>
