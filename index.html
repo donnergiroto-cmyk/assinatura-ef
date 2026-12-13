@@ -56,13 +56,25 @@ small{color:#666}
 </div>
 
 <div id="passo2" class="card center hide">
-  <h3>Confirme pelo seu celular pessoal</h3>
-  <p>Aponte a câmera do seu <b>celular pessoal</b> para o QR code e envie a mensagem que vai aparecer no WhatsApp.</p>
-  <div id="qr"></div>
-  <p><a id="linkwa" href="#">Abrir direto no WhatsApp (se estiver no mesmo celular)</a></p>
-  <p><small>Não consegue ler o QR code? Do seu WhatsApp pessoal, envie para o Eric (<b id="numeric"></b>) a mensagem:</small></p>
+  <h3>Confirme com o seu WhatsApp pessoal</h3>
+  <p>Falta provar que o celular pessoal é seu. Escolha o jeito que serve para você:</p>
+  <div id="bloco-mesmo">
+    <b>A) Estou neste mesmo celular</b>
+    <p><small>Toque no botão e, no WhatsApp que abrir, use a conta do <b>número pessoal</b> (se o aparelho perguntar qual WhatsApp abrir, escolha o pessoal). Depois é só enviar a mensagem pronta.</small></p>
+    <a id="botaowa" href="#" style="display:block;text-decoration:none"><button type="button">Enviar pelo WhatsApp pessoal</button></a>
+  </div>
+  <hr>
+  <div id="bloco-qr">
+    <b>B) Tenho outro celular</b>
+    <p><small>Aponte a câmera do celular pessoal para o QR code e envie a mensagem que vai aparecer.</small></p>
+    <div id="qr"></div>
+  </div>
+  <hr>
+  <b>C) Mandar na mão</b>
+  <p><small>No WhatsApp do número pessoal, envie para o Eric (<b id="numeric"></b>) exatamente esta mensagem:</small></p>
   <div class="cod" id="msgcod"></div>
-  <p><small>O código vale por 30 minutos. Esta tela avança sozinha quando a confirmação chegar.</small></p>
+  <button class="sec" id="copiar" type="button">Copiar mensagem</button>
+  <p><small>O código vale por 30 minutos. Esta tela avança sozinha quando a confirmação chegar. Se não conseguir de nenhum jeito, avise o Donner.</small></p>
 </div>
 
 <div id="passo3" class="card center hide">
@@ -100,7 +112,7 @@ function aguardar(){
 function mostraCodigo(cod,num){
   var msg="ASSINAR "+cod, url="https://wa.me/"+num+"?text="+encodeURIComponent(msg);
   var q=qrcode(0,"M");q.addData(url);q.make();$("qr").innerHTML=q.createSvgTag(6,0);
-  $("linkwa").href=url;$("numeric").textContent="+55 14 99665-7544";$("msgcod").textContent=msg;
+  $("botaowa").href=url;$("copiar").onclick=function(){if(navigator.clipboard){navigator.clipboard.writeText(msg);this.textContent="Copiado!"}};$("numeric").textContent="+55 14 99665-7544";$("msgcod").textContent=msg;
   show("passo2");aguardar();window.scrollTo(0,0);
 }
 
