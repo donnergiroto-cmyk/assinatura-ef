@@ -29,6 +29,7 @@ button:disabled{opacity:.5}
 #qr{display:inline-block;padding:10px;background:#fff}
 .cod{font-size:2rem;font-weight:800;letter-spacing:4px;color:var(--c)}
 .hide{display:none}
+.opc{border:1px solid #e3d5dc;border-radius:10px;padding:12px;margin:12px 0}
 small{color:#666}
 </style>
 </head>
@@ -55,26 +56,26 @@ small{color:#666}
   </div>
 </div>
 
-<div id="passo2" class="card center hide">
-  <h3>Confirme com o seu WhatsApp pessoal</h3>
-  <p>Falta provar que o celular pessoal é seu. Escolha o jeito que serve para você:</p>
-  <div id="bloco-mesmo">
-    <b>A) Estou neste mesmo celular</b>
-    <p><small>Toque no botão e, no WhatsApp que abrir, use a conta do <b>número pessoal</b> (se o aparelho perguntar qual WhatsApp abrir, escolha o pessoal). Depois é só enviar a mensagem pronta.</small></p>
+<div id="passo2" class="card hide">
+  <h3 class="center">Confirme que o celular pessoal é seu</h3>
+  <p>Esta mensagem foi enviada no seu <b>número da empresa</b>. Agora precisamos confirmar que é você mesmo, usando o seu <b>número pessoal</b>. Escolha a opção que combina com o seu caso:</p>
+  <div class="opc">
+    <b>1. Uso o mesmo aparelho para o número da empresa e o pessoal</b>
+    <p><small>Toque no botão abaixo. O WhatsApp abre com a mensagem pronta: escolha a conta do número pessoal e envie. Se você usa um único número para tudo, avise a diretoria.</small></p>
     <a id="botaowa" href="#" style="display:block;text-decoration:none"><button type="button">Enviar pelo WhatsApp pessoal</button></a>
   </div>
-  <hr>
-  <div id="bloco-qr">
-    <b>B) Tenho outro celular</b>
-    <p><small>Aponte a câmera do celular pessoal para o QR code e envie a mensagem que vai aparecer.</small></p>
+  <div class="opc center">
+    <b>2. Meu celular pessoal é outro aparelho</b>
+    <p><small>Aponte a câmera do celular pessoal para o QR code e envie a mensagem que aparecer.</small></p>
     <div id="qr"></div>
   </div>
-  <hr>
-  <b>C) Mandar na mão</b>
-  <p><small>No WhatsApp do número pessoal, envie para o Eric (<b id="numeric"></b>) exatamente esta mensagem:</small></p>
-  <div class="cod" id="msgcod"></div>
-  <button class="sec" id="copiar" type="button">Copiar mensagem</button>
-  <p><small>O código vale por 30 minutos. Esta tela avança sozinha quando a confirmação chegar. Se não conseguir de nenhum jeito, avise o Donner.</small></p>
+  <div class="opc">
+    <b>3. Não consegui por nenhum dos dois jeitos</b>
+    <p><small>Abra o WhatsApp em qualquer aparelho em que o seu número pessoal esteja conectado e envie para o Eric (<b id="numeric"></b>) a mensagem:</small></p>
+    <div class="cod center" id="msgcod"></div>
+    <button class="sec" id="copiar" type="button">Copiar mensagem</button>
+  </div>
+  <p class="center"><small>Esta tela avança sozinha quando a confirmação chegar. O código vale por 30 minutos. Se travar, avise a diretoria.</small></p>
 </div>
 
 <div id="passo3" class="card center hide">
